@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DAKODO DIGIT</title>
+  <meta name="description" content="Jeu de calcul mental : résous l'opération en 10 secondes.">
+  <meta name="theme-color" content="#14183a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" as="image" href="photo.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="top">
+      <h1 class="logo">DAKODO <span>DIGIT</span></h1>
+      <div class="scores">
+        <div>Score <strong id="score">0</strong></div>
+        <div>Record <strong id="best">0</strong></div>
+      </div>
+    </header>
+
+    <!-- Écran d'accueil -->
+    <section id="screen-start" class="screen">
+      <p class="intro">Résous l'opération.<br>Tu as <b>10 secondes</b> par question.</p>
+      <div class="ops" aria-hidden="true"><span>+</span><span>−</span><span>×</span><span>÷</span></div>
+      <button id="btn-start" class="btn-main">Jouer</button>
+    </section>
+
+    <!-- Écran de jeu -->
+    <section id="screen-play" class="screen hidden">
+      <div class="timer">
+        <div class="timer-bar"><div id="bar"></div></div>
+        <div class="timer-num"><span id="time">10</span> s</div>
+      </div>
+
+      <div id="question" class="question" aria-live="polite">3 + 7 = ?</div>
+
+      <div id="answers" class="answers"></div>
+    </section>
+
+    <!-- Game over -->
+    <section id="screen-over" class="screen hidden">
+      <div id="over-badge" class="over-badge">GAME OVER</div>
+      <p id="over-reason" class="over-reason"></p>
+      <p class="over-score">Score final : <strong id="final">0</strong></p>
+      <button id="btn-retry" class="btn-main">Rejouer</button>
+    </section>
+  </main>
+
+  <footer class="footer">Réalisé par Pascal DAKODO</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
